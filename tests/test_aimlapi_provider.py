@@ -154,3 +154,24 @@ def test_the_mac_app_offers_aimlapi_with_the_same_key_name():
     assert f"aimlapi:{entry.group(2)}" == cli.DEFAULT_PING_MODELS["aimlapi"]
     disclosure = (ROOT / "app/Sources/FreefallCore/Disclosure.swift").read_text()
     assert 'case "aimlapi": return "AI/ML API"' in disclosure
+
+
+def test_first_run_with_only_an_aimlapi_key_picks_aimlapi_last():
+    """A fresh install whose only key is AI/ML API's plans with it instead of
+    the Demo; any other key, the ChatGPT plan or a measured provider wins."""
+    from freefall import first_model
+
+    def keys(*vendors):
+        return lambda vendor: vendor in vendors
+
+    def never():
+        return False
+
+    def no_models():
+        return []
+
+    assert first_model.pick(keys("aimlapi"), never, no_models) == "aimlapi:openai/gpt-6-luna"
+    assert first_model.pick(keys("aimlapi", "openrouter"), never, no_models).startswith("openrouter:")
+    assert first_model.pick(keys("aimlapi", "deepseek"), never, no_models) == "deepseek:deepseek-flash"
+    assert first_model.pick(keys("aimlapi"), lambda: True, no_models) == "chatgpt:default"
+    assert first_model.STATIC_DEFAULTS[-1] == ("aimlapi", "openai/gpt-6-luna")
