@@ -25,6 +25,7 @@ DEFAULT_PING_MODELS = {
     "gemini": "gemini:gemini-3.1-flash-lite",
     "openrouter": "openrouter:google/gemini-3.1-flash-lite",
     "deepseek": "deepseek:deepseek-flash",
+    "aimlapi": "aimlapi:openai/gpt-6-luna",
 }
 
 
@@ -384,6 +385,7 @@ KEY_ENV_FOR = {
     "openrouter": "OPENROUTER_API_KEY",
     "deepseek": "DEEPSEEK_API_KEY",
     "vercel": "AI_GATEWAY_API_KEY",
+    "aimlapi": "AIML_API_KEY",
 }
 
 # Freefall.app: provider names in Settings -> brain vendor. Keys live in the
@@ -398,6 +400,8 @@ APP_PROVIDERS = {
     "deepseek": "deepseek",
     "vercel": "vercel",
     "vercel ai gateway": "vercel",
+    "ai/ml api": "aimlapi",
+    "aimlapi": "aimlapi",
     "local": "ollama",
     "demo": "fake",
 }
@@ -797,6 +801,7 @@ def cmd_doctor(args) -> int:
         "openrouter",
         "deepseek",
         "vercel",
+        "aimlapi",
         "openai-compatible",
         "typesafe",
         "deepgram",
